@@ -142,7 +142,9 @@ def cleanup():
         shutil.rmtree(TEMP_MAPCACHE_CONFIG_DIR)
 
 
-def create_temp_mapcache_config(geotiff_path, mapcache_template_config):
+def create_temp_mapcache_config(
+    geotiff_path, mapcache_template_config, extra_config=""
+):
     """
     Replace dynamic parts of config file with actual values
     """
@@ -156,6 +158,9 @@ def create_temp_mapcache_config(geotiff_path, mapcache_template_config):
         "SYNTHETIC_GEOTIFF_PATH_PLACEHOLDER", geotiff_path
     )
     content = content.replace("TILE_CACHE_BASE_DIR", TILE_CACHE_BASE_DIR)
+    content = content.replace(
+        "<!-- CACHE_SPECIFIC_CONFIG_PLACEHOLDER -->", extra_config
+    )
 
     with open(TEMP_MAPCACHE_CONFIG_FILE, "w") as f:
         f.write(content)

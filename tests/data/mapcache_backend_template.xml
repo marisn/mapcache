@@ -42,19 +42,6 @@
         <resample>NEAREST</resample>
         <metatile>1 1</metatile>
     </tileset>
-    <!-- Required utils have not landed yet
-    <cache name="lmdb" type="lmdb">
-        <base>TILE_CACHE_BASE_DIR/lmdb</base>
-    </cache>
-    <tileset name="lmdb-tileset">
-        <cache>lmdb</cache>
-        <source>synthetic-source</source>
-        <grid>synthetic_grid</grid>
-        <format>PNG</format>
-        <resample>NEAREST</resample>
-        <metatile>1 1</metatile>
-    </tileset>
-    -->
     <cache name="sqlite" type="sqlite3">
         <dbfile>TILE_CACHE_BASE_DIR/cache.sqlite</dbfile>
     </cache>
@@ -66,6 +53,9 @@
         <resample>NEAREST</resample>
         <metatile>1 1</metatile>
     </tileset>
+
+    <!-- CACHE_SPECIFIC_CONFIG_PLACEHOLDER -->
+
     <service type="wmts" enabled="true"/>
     <service type="wms" enabled="true"/>
     <log_level>debug</log_level>
